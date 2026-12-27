@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="hero-tag">WELCOME TO CARECONNECT</span>
+
+        <h1>
+            Your Health,<br>
+            <span>Our Priority.</span>
+        </h1>
+
+        <p>
+            Find trusted doctors, book appointments and
+            manage your healthcare easily with CareConnect.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/doctors" class="primary-btn">Find a Doctor</a>
+            <a href="/appointment" class="secondary-btn">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="medical-card">
+            <div class="medical-icon">✚</div>
+            <h2>CareConnect</h2>
+            <p>Professional Healthcare Services</p>
+            <div class="health-status">
+                Your health matters to us
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="search-section">
+    <h2>Find the Right Healthcare</h2>
+    <p>Search for doctors and healthcare services.</p>
+
+    <form action="/doctors" method="GET" class="search-box">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search doctor or specialization...">
+
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="services-section">
+
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2>Healthcare Made Simple</h2>
+        <p>Everything you need for better healthcare.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Find Doctors</h3>
+            <p>Explore doctors and their specializations.</p>
+            <a href="/doctors">Explore Doctors →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📅</div>
+            <h3>Book Appointment</h3>
+            <p>Schedule your appointment easily.</p>
+            <a href="/appointment">Book Now →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <h3>Health Symptoms</h3>
+            <p>Submit symptoms for professional review.</p>
+            <a href="/symptoms">Check Symptoms →</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📋</div>
+            <h3>My Appointments</h3>
+            <p>View your healthcare appointment records.</p>
+            <a href="/appointments">View Appointments →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta-section">
+    <h2>Take the First Step Towards Better Health</h2>
+    <p>Connect with healthcare professionals today.</p>
+    <a href="/appointment" class="primary-btn">Get Started</a>
+</section>
+
+{% endblock %}

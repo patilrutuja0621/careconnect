@@ -1,0 +1,395 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .appointment-page {
+        background: #f0f7f8;
+        padding: 45px 20px;
+        min-height: 80vh;
+    }
+
+    .appointment-wrapper {
+        max-width: 1150px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 0.85fr 1.5fr;
+        gap: 25px;
+        align-items: start;
+    }
+
+    /* Left information panel */
+    .appointment-info {
+        background: linear-gradient(145deg, #087f8c, #075985);
+        color: white;
+        padding: 40px 30px;
+        border-radius: 18px;
+        position: sticky;
+        top: 25px;
+    }
+
+    .appointment-info .icon {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    .appointment-info h2 {
+        font-size: 27px;
+        margin-bottom: 15px;
+    }
+
+    .appointment-info p {
+        color: #e0f7fa;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+
+    .appointment-info ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 28px;
+    }
+
+    .appointment-info li {
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .info-contact {
+        border-top: 1px solid rgba(255,255,255,0.3);
+        margin-top: 30px;
+        padding-top: 20px;
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    /* Main form */
+    .appointment-card {
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    }
+
+    .appointment-card h1 {
+        color: #183b45;
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        color: #718096;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .form-section-title {
+        color: #087f8c;
+        font-size: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e6eef0;
+        margin: 25px 0 18px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        color: #34495e;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #d5e1e5;
+        border-radius: 8px;
+        outline: none;
+        background: white;
+        font-size: 14px;
+        color: #34495e;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: #087f8c;
+        box-shadow: 0 0 0 3px rgba(8,127,140,0.10);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .submit-button {
+        width: 100%;
+        padding: 15px;
+        background: #087f8c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .submit-button:hover {
+        background: #066570;
+    }
+
+    .alert {
+        padding: 13px;
+        border-radius: 8px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background: #e5f8ed;
+        color: #16834a;
+    }
+
+    .alert-error {
+        background: #fff0f0;
+        color: #c0392b;
+    }
+
+    .form-note {
+        text-align: center;
+        color: #8999a2;
+        font-size: 12px;
+        margin-top: 18px;
+    }
+
+    .footer {
+        background: #183b45;
+        color: white;
+        text-align: center;
+        padding: 22px;
+    }
+
+    @media (max-width: 850px) {
+        .appointment-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .appointment-info {
+            position: static;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .appointment-card {
+            padding: 23px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+    }
+</style>
+
+<div class="appointment-page">
+
+    <div class="appointment-wrapper">
+
+        <!-- Healthcare Information -->
+        <aside class="appointment-info">
+
+            <div class="icon">🏥</div>
+
+            <h2>Your Health, Our Priority</h2>
+
+            <p>
+                Welcome to CareConnect! Book your medical
+                appointment easily and connect with healthcare
+                professionals.
+            </p>
+
+            <ul>
+                <li>✓ Easy online appointment booking</li>
+                <li>✓ Select your preferred doctor</li>
+                <li>✓ Convenient date and time selection</li>
+                <li>✓ View your appointment records</li>
+                <li>✓ Simple healthcare management</li>
+            </ul>
+
+            <div class="info-contact">
+                <strong>CareConnect Support</strong><br>
+                Your healthcare journey starts here.
+            </div>
+
+        </aside>
+
+        <!-- Booking Form -->
+        <section class="appointment-card">
+
+            <h1>Book Your Appointment</h1>
+
+            <p class="subtitle">
+                Enter your details to schedule your consultation.
+            </p>
+
+            {% if message %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="alert alert-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="{{ url_for('appointment') }}"
+                  method="POST">
+
+                <!-- Patient Information -->
+                <h3 class="form-section-title">
+                    👤 Patient Information
+                </h3>
+
+                <div class="form-group">
+                    <label for="patient_name">Full Name *</label>
+                    <input
+                        type="text"
+                        id="patient_name"
+                        name="patient_name"
+                        placeholder="Enter your full name"
+                        required
+                        maxlength="100">
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                            maxlength="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="10-digit mobile number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required>
+                    </div>
+
+                </div>
+
+                <!-- Appointment Information -->
+                <h3 class="form-section-title">
+                    📅 Appointment Information
+                </h3>
+
+                <div class="form-group">
+                    <label for="doctor_id">Select Doctor *</label>
+
+                    <select id="doctor_id"
+                            name="doctor_id"
+                            required>
+
+                        <option value="">-- Choose a Doctor --</option>
+
+                        {% for doctor in doctors %}
+                            <option value="{{ doctor.doctor_id }}">
+                                {{ doctor.doctor_name }} -
+                                {{ doctor.specialization }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="appointment_date">
+                            Appointment Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            id="appointment_date"
+                            name="appointment_date"
+                            min="{{ today }}"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appointment_time">
+                            Appointment Time *
+                        </label>
+
+                        <input
+                            type="time"
+                            id="appointment_time"
+                            name="appointment_time"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">
+                        Reason for Appointment *
+                    </label>
+
+                    <textarea
+                        id="reason"
+                        name="reason"
+                        placeholder="Briefly describe the reason for your visit..."
+                        rows="4"
+                        maxlength="1000"
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Confirm Appointment →
+                </button>
+
+                <p class="form-note">
+                    🔒 Your submitted information is handled by CareConnect.
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>© 2026 CareConnect | Your Health, Our Priority</p>
+</footer>
+
+{% endblock %}

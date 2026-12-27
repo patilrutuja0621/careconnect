@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard">
+    <h1>CareConnect Dashboard</h1>
+    <p>Welcome to the CareConnect Healthcare Management System.</p>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h2>Doctors</h2>
+            <p>View available doctors</p>
+            <a href="/doctors">View Doctors</a>
+        </div>
+
+        <div class="card">
+            <h2>Appointments</h2>
+            <p>Manage your appointments</p>
+            <a href="/appointments">View Appointments</a>
+        </div>
+
+        <div class="card">
+            <h2>Symptoms</h2>
+            <p>Explore symptom information</p>
+            <a href="/symptoms">Check Symptoms</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

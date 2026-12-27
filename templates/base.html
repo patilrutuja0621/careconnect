@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareConnect | Healthcare Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">Care<span>Connect</span></a>
+
+    <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/doctors">Find Doctors</a>
+        <a href="/symptoms">Symptoms</a>
+        <a href="/appointment">Book Appointment</a>
+        <a href="/appointments">My Appointments</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+    <div class="nav-auth">
+        <a href="/login" class="login-btn">Login</a>
+        <a href="/register" class="signup-btn">Sign Up</a>
+    </div>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer class="footer">
+    <h2>CareConnect</h2>
+    <p>Your health, our priority.</p>
+    <p>© 2026 CareConnect Healthcare Management System</p>
+</footer>
+
+</body>
+</html>

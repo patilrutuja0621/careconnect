@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="contact-container">
+
+    <h1>Contact CareConnect</h1>
+    <p>We are here to help you with your healthcare queries.</p>
+
+    <div class="contact-card">
+
+        <h2>Get in Touch</h2>
+
+        <p><strong>Platform:</strong> CareConnect Healthcare</p>
+        <p><strong>Email:</strong> support@careconnect.com</p>
+        <p><strong>Working Hours:</strong> Monday - Saturday</p>
+
+        <h3>Send Us Your Message</h3>
+
+        <form action="/contact" method="POST">
+
+            <input type="text" name="name"
+                   placeholder="Your Name" required>
+
+            <input type="email" name="email"
+                   placeholder="Your Email" required>
+
+            <textarea name="message"
+                      placeholder="Your Message"
+                      rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

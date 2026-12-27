@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareConnect - Symptom Assessment</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>CareConnect</h2>
+
+    <nav>
+        <a href="/">Home</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Symptom Assessment</h1>
+
+    <p>
+        Describe your symptoms for a basic demonstration
+        of our healthcare management system.
+    </p>
+
+    <form method="POST" action="/symptoms">
+
+        <textarea
+            name="symptoms"
+            rows="6"
+            cols="50"
+            placeholder="Enter your symptoms here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            Submit Symptoms
+        </button>
+
+    </form>
+
+    {% if result %}
+
+        {% if result.error %}
+
+            <h3>{{ result.error }}</h3>
+
+        {% else %}
+
+            <div class="card">
+
+                <h2>Assessment Result</h2>
+
+                <h3>Category</h3>
+                <p>{{ result.category }}</p>
+
+                <h3>Suggested Department</h3>
+                <p>{{ result.department }}</p>
+
+                <p>{{ result.message }}</p>
+
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+    <p>
+        <small>
+        This demonstration does not diagnose conditions
+        or determine medical urgency. Consult a qualified
+        healthcare professional. For an emergency, seek
+        urgent medical help.
+        </small>
+    </p>
+
+</section>
+
+</body>
+</html>
