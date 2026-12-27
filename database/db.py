@@ -10,7 +10,7 @@ def get_connection():
             host=os.getenv("DB_HOST", "host.docker.internal"),
             port=3306,
             user=os.getenv("DB_USER", "careconnect_app"),
-            password=os.getenv("DB_PASSWORD", "careconnect_pass"),
+            password=os.getenv("MYSQL_PASSWORD"),
             database="careconnect_db",
             connection_timeout=10
         )
